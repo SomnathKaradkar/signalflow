@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signal Dashboard</title>
+</head>
+<body>
+  <h2>Operational Insights</h2>
+
+  <h3>Total Signals: {{ signals|length }}</h3>
+
+  <h3>By Category</h3>
+  <ul>
+    {% for item in analytics %}
+      <li>{{ item.category }} : {{ item.count }}</li>
+    {% endfor %}
+  </ul>
+
+  <hr>
+
+  <h3>Recent Signals</h3>
+  <ul>
+    {% for s in signals %}
+      <li>
+        <b>{{ s.category|upper }}</b> |
+        {{ s.domain }} |
+        {{ s.severity }} <br>
+        {{ s.raw_text }}
+      </li>
+    {% endfor %}
+  </ul>
+
+  <a href="/">Add another signal</a>
+</body>
+</html>

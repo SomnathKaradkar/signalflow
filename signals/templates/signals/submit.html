@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signal Input</title>
+</head>
+<body>
+  <h2>Submit Operational Signal</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+    <textarea name="text" rows="5" cols="60"
+      placeholder="Enter any operational message..."></textarea><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p>Examples:</p>
+  <ul>
+    <li>Motor overheating after 3 hours</li>
+    <li>Delay in shipment from vendor X</li>
+  </ul>
+</body>
+</html>
